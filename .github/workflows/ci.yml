@@ -37,6 +37,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: s3
-      - run: gh release create "$GITHUB_REF_NAME" s3.rpk --repo "$GITHUB_REPOSITORY" --verify-tag --title "S3 Storage ${GITHUB_REF_NAME#v}" --notes "SHA-256 of \`s3.rpk\`: \`$(sha256sum s3.rpk | cut -d' ' -f1)\`"
+      - run: |
+          gh release create "$GITHUB_REF_NAME" s3.rpk --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "S3 Storage ${GITHUB_REF_NAME#v}" \
+            --notes "SHA-256 of s3.rpk: $(sha256sum s3.rpk | cut -d' ' -f1)"
         env:
           GH_TOKEN: ${{ github.token }}
