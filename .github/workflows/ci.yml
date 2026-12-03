@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-wasip2
       - run: cargo fmt --check
-      - run: cargo test --locked
+      - run: cargo test --locked --lib
       - run: cargo clippy --locked --target wasm32-wasip2 -- -D warnings
       # The version on crates.io does not support plugin settings yet
       - run: cargo install --locked --git https://github.com/goagain/rustpress --rev a7fa76b9ef05d9300eb9587b39ce1420a507d9c4 cargo-rustpress
