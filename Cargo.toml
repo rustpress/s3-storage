@@ -1,6 +1,6 @@
 [package]
 name = "s3"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Stores images and other uploads in S3 or a compatible service, and serves them from your CDN."
 repository = "https://github.com/rustpress/s3-storage"

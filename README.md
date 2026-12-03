@@ -66,4 +66,4 @@ rustup target add wasm32-wasip2
 cargo rustpress plugin pack --release
 ```
 
-Then upload `s3.rpk` under **Admin > Plugins**. The plugin needs RustPress with plugin API 1.1.
+Then upload `s3.rpk` under **Admin > Plugins**. The plugin needs RustPress with plugin API 1.1. Build it with Rust 1.95, because plugins from newer versions may not load.

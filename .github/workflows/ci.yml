@@ -14,7 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-wasip2
+      # The version that RustPress uses. Plugins built with a newer one need functions
+      # that the server does not have.
+      - run: rustup toolchain install 1.95 --profile minimal --component clippy,rustfmt --target wasm32-wasip2
+      - run: rustup default 1.95
       - run: cargo fmt --check
       - run: cargo test --locked --lib
       - run: cargo clippy --locked --target wasm32-wasip2 -- -D warnings
