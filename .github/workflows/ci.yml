@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-wasip2
+      - run: cargo fmt --check
+      - run: cargo test --locked
+      - run: cargo clippy --locked --target wasm32-wasip2 -- -D warnings
+      # The version on crates.io does not support plugin settings yet
+      - run: cargo install --locked --git https://github.com/goagain/rustpress --rev a7fa76b9ef05d9300eb9587b39ce1420a507d9c4 cargo-rustpress
+      - run: cargo rustpress plugin pack --release
+      - run: unzip -p s3.rpk manifest.toml | grep -F '[[settings]]'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s3
+          path: s3.rpk
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: s3
+      - run: gh release create "$GITHUB_REF_NAME" s3.rpk --repo "$GITHUB_REPOSITORY" --verify-tag --title "S3 Storage ${GITHUB_REF_NAME#v}" --notes "SHA-256 of \`s3.rpk\`: \`$(sha256sum s3.rpk | cut -d' ' -f1)\`"
+        env:
+          GH_TOKEN: ${{ github.token }}

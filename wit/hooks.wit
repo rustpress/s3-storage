@@ -1,0 +1,29 @@
+/// Called before a new post is saved. Changes made to the post are kept, unless
+/// an error is returned, which stops the post from being published. The author
+/// sees the error message. Not called when an existing post is edited.
+/// Requires "post:write".
+interface filter-post-published {
+    use posts.{post-draft};
+
+    handle: func(post: borrow<post-draft>) -> result<_, string>;
+}
+
+/// Called after any plugin uses AI. AI is not available inside this hook.
+/// Requires "ai:usage".
+interface action-ai-token-used {
+    use ai.{token-usage};
+
+    handle: func(usage: borrow<token-usage>);
+}
+
+/// Called to store files outside this server: for new uploads, to move existing
+/// files, and to find their current public address. Set where to send the file
+/// and where it can be read, or return an error for the person who uploads it.
+/// Both addresses must be on servers from the plugin's settings of the type
+/// "url", or their subdomains. Only one plugin is called, and only if all of its
+/// required settings have a value. Requires "media:store". Since 1.1.
+interface store-media {
+    use media.{media-upload};
+
+    handle: func(upload: borrow<media-upload>) -> result<_, string>;
+}

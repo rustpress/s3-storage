@@ -1,0 +1,36 @@
+interface ai {
+    use types.{error};
+
+    resource chat-request {
+        constructor();
+        /// Roles are "system", "user" and "assistant"
+        add-message: func(role: string, content: string);
+        /// Uses the site's default model if not set
+        set-model: func(model: string);
+        set-max-tokens: func(value: u32);
+        /// Requires "ai:chat"
+        send: func() -> result<chat-response, error>;
+    }
+
+    resource chat-response {
+        content: func() -> string;
+        model: func() -> string;
+        finish-reason: func() -> string;
+        prompt-tokens: func() -> u64;
+        completion-tokens: func() -> u64;
+        total-tokens: func() -> u64;
+    }
+
+    /// Requires "ai:list_models"
+    list-models: func() -> result<list<string>, error>;
+
+    /// One completed AI call by any plugin
+    resource token-usage {
+        plugin-id: func() -> string;
+        model: func() -> string;
+        operation: func() -> string;
+        prompt-tokens: func() -> u64;
+        completion-tokens: func() -> u64;
+        total-tokens: func() -> u64;
+    }
+}

@@ -1,0 +1,4 @@
+interface permissions {
+    /// Whether the administrator granted a permission, such as "ai:chat"
+    granted: func(permission: string) -> bool;
+}

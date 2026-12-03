@@ -1,0 +1,19 @@
+interface media {
+    /// A file that is about to be uploaded. The browser or the server sends it
+    /// with a PUT request, so it never passes through the plugin.
+    resource media-upload {
+        /// File name that is unique on this site, such as "6f1c….png"
+        name: func() -> string;
+        /// Must be stored with the file, such as "image/png"
+        content-type: func() -> string;
+        size: func() -> u64;
+        /// Where to send the file. Must be valid for one hour, usually because it
+        /// contains a signature.
+        set-url: func(url: string);
+        /// A header that must be sent with the file. Content-Type and
+        /// Content-Length are always sent.
+        set-header: func(name: string, value: string);
+        /// Where everyone can read the file afterwards, for example on a CDN
+        set-public-url: func(url: string);
+    }
+}

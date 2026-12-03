@@ -1,0 +1,27 @@
+interface posts {
+    use types.{error};
+
+    /// A post that is about to be published
+    resource post-draft {
+        title: func() -> string;
+        set-title: func(value: string);
+        /// Markdown source
+        content: func() -> string;
+        set-content: func(value: string);
+        category: func() -> option<string>;
+        set-category: func(value: option<string>);
+        description: func() -> option<string>;
+        set-description: func(value: option<string>);
+        author-id: func() -> s64;
+        /// "post", or the ID of a content type such as "project"
+        content-type: func() -> string;
+        /// Value of a content type field as JSON, or none if it is not set
+        get-field: func(name: string) -> option<string>;
+        /// Set a field to a JSON value, or remove it. The post is not published
+        /// if the value does not match the type of the field.
+        set-field: func(name: string, value: option<string>) -> result<_, error>;
+    }
+
+    /// Category names, most used first. Requires "post:list_category".
+    list-categories: func() -> result<list<string>, error>;
+}

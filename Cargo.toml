@@ -1,0 +1,86 @@
+[package]
+name = "s3"
+version = "0.1.0"
+edition = "2024"
+description = "Stores images and other uploads in S3 or a compatible service, and serves them from your CDN."
+repository = "https://github.com/rustpress/s3-storage"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hmac = "0.12"
+sha2 = "0.10"
+wit-bindgen = "0.50.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+
+[package.metadata.rustpress]
+title = "S3 Storage"
+author = "RustPress"
+package-id = "rustpress.s3"
+hooks = ["store_media"]
+
+[package.metadata.rustpress.permissions]
+required = ["media:store"]
+optional = []
+
+[[package.metadata.rustpress.settings]]
+name = "endpoint"
+label = "S3 endpoint"
+type = "url"
+required = true
+description = "For example https://s3.us-east-1.amazonaws.com or https://<account>.r2.cloudflarestorage.com"
+
+[[package.metadata.rustpress.settings]]
+name = "region"
+label = "Region"
+type = "text"
+required = true
+default = "auto"
+description = "For example us-east-1. Cloudflare R2 uses auto"
+
+[[package.metadata.rustpress.settings]]
+name = "bucket"
+label = "Bucket"
+type = "text"
+required = true
+
+[[package.metadata.rustpress.settings]]
+name = "access_key"
+label = "Access key ID"
+type = "text"
+required = true
+
+[[package.metadata.rustpress.settings]]
+name = "secret_key"
+label = "Secret access key"
+type = "secret"
+required = true
+
+[[package.metadata.rustpress.settings]]
+name = "public_url"
+label = "CDN or public address"
+type = "url"
+required = true
+description = "Where visitors read the files of the bucket, for example https://media.example.com"
+
+[[package.metadata.rustpress.settings]]
+name = "folder"
+label = "Folder"
+type = "text"
+default = "uploads"
+description = "Folder in the bucket for all files"
+
+[[package.metadata.rustpress.settings]]
+name = "addressing"
+label = "Bucket address"
+type = "select"
+default = "path"
+options = ["path", "subdomain"]
+description = "Most services support path. Alibaba Cloud OSS and Tencent COS need subdomain"

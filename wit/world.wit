@@ -1,0 +1,36 @@
+/// RustPress plugin API.
+///
+/// Every 1.x release must keep loading plugins built for earlier 1.x releases:
+///
+/// - Never change or remove a published function, record, enum or variant.
+///   Add a new function instead.
+/// - Add new data as resource methods. Adding a field to a record, or a case to
+///   an enum or variant, breaks existing plugins.
+/// - Give each hook its own interface. The server only calls the hooks that a
+///   plugin exports, so new hooks do not affect existing plugins.
+/// - Increase the minor version when adding anything.
+///
+/// `cargo test` loads a plugin compiled for each past version to check this.
+package rustpress:plugin@1.1.0;
+
+/// Everything the server provides. Include this world in your plugin's world
+/// and export the hooks you implement.
+world imports {
+    import types;
+    import logger;
+    import permissions;
+    import posts;
+    import ai;
+    import metrics;
+    // Since 1.1
+    import settings;
+    import media;
+}
+
+/// What the server knows about. Not for use by plugins.
+world plugin-host {
+    include imports;
+    export filter-post-published;
+    export action-ai-token-used;
+    export store-media;
+}

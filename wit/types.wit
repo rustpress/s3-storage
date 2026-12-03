@@ -1,0 +1,8 @@
+interface types {
+    record error {
+        /// Machine-readable reason, such as "permission-denied", "unavailable",
+        /// "invalid-argument" or "failed". Later versions may add more.
+        code: string,
+        message: string,
+    }
+}

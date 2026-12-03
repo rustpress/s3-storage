@@ -1,0 +1,9 @@
+/// Prometheus metrics. Names are prefixed with "plugin_<plugin id>_". A metric
+/// must always be used with the same type and label names.
+interface metrics {
+    use types.{error};
+
+    counter-add: func(name: string, value: f64, labels: list<tuple<string, string>>) -> result<_, error>;
+    gauge-set: func(name: string, value: f64, labels: list<tuple<string, string>>) -> result<_, error>;
+    histogram-observe: func(name: string, value: f64, labels: list<tuple<string, string>>) -> result<_, error>;
+}

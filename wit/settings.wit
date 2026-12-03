@@ -1,0 +1,6 @@
+/// The plugin's own settings, which are declared in its manifest and filled in
+/// by the administrator
+interface settings {
+    /// Checkboxes are "true" or "false". None if there is no value or default.
+    get: func(name: string) -> option<string>;
+}
