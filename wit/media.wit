@@ -16,4 +16,14 @@ interface media {
         /// Where everyone can read the file afterwards, for example on a CDN
         set-public-url: func(url: string);
     }
+
+    /// A file that the administrator deletes. Since 1.2.
+    resource media-deletion {
+        /// File name that was stored with store-media
+        name: func() -> string;
+        /// Where to send a DELETE request. Must be valid for a few minutes.
+        set-url: func(url: string);
+        /// A header that must be sent with the request
+        set-header: func(name: string, value: string);
+    }
 }

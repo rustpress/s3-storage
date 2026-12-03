@@ -11,7 +11,7 @@
 /// - Increase the minor version when adding anything.
 ///
 /// `cargo test` loads a plugin compiled for each past version to check this.
-package rustpress:plugin@1.1.0;
+package rustpress:plugin@1.2.0;
 
 /// Everything the server provides. Include this world in your plugin's world
 /// and export the hooks you implement.
@@ -33,4 +33,5 @@ world plugin-host {
     export filter-post-published;
     export action-ai-token-used;
     export store-media;
+    export delete-media;
 }

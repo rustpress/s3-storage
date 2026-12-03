@@ -7,13 +7,13 @@ Your entries always contain `/uploads/<name>`, which redirects to the file. You 
 ## Set up the bucket
 
 1. Create a bucket whose files everyone can read, directly or through a CDN. The public address must use HTTPS.
-2. Create an access key that can only write to it. On AWS, this policy is enough:
+2. Create an access key that can only write and delete its files. On AWS, this policy is enough:
 
    ```json
    {
      "Version": "2012-10-17",
      "Statement": [
-       { "Effect": "Allow", "Action": "s3:PutObject", "Resource": "arn:aws:s3:::my-bucket/uploads/*" }
+       { "Effect": "Allow", "Action": ["s3:PutObject", "s3:DeleteObject"], "Resource": "arn:aws:s3:::my-bucket/uploads/*" }
      ]
    }
    ```
@@ -54,9 +54,15 @@ Change the public address in the settings, then choose **Use the new public addr
 
 Files that are already stored stay reachable when the plugin is disabled. New files are then stored on your server.
 
+## Delete files
+
+Delete files under **Admin > Media**. This removes the file from the bucket and the copy on your server. Clear the cache of your CDN if a deleted file must disappear immediately.
+
+If the key must not delete files, leave out `s3:DeleteObject`. The admin panel then shows that the storage refused.
+
 ## What the plugin can do
 
-It only creates addresses with a signature that is valid for one hour. It has no network access and never sees the files. The server accepts only addresses on the servers in the settings, and uses a file only after it was found at its public address. The secret key cannot be read again after you saved it.
+It only creates signed addresses. Those for uploads are valid for one hour, and those for deleting a file for five minutes. It has no network access and never sees the files. The server accepts only addresses on the servers in the settings, and uses a file only after it was found at its public address. The secret key cannot be read again after you saved it.
 
 ## Build
 
@@ -66,4 +72,4 @@ rustup target add wasm32-wasip2
 cargo rustpress plugin pack --release
 ```
 
-Then upload `s3.rpk` under **Admin > Plugins**. The plugin needs RustPress with plugin API 1.1. Build it with Rust 1.95, because plugins from newer versions may not load.
+Then upload `s3.rpk` under **Admin > Plugins**. The plugin needs RustPress with plugin API 1.2.

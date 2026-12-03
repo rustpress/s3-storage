@@ -14,15 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # The version that RustPress uses. Plugins built with a newer one need functions
-      # that the server does not have.
-      - run: rustup toolchain install 1.95 --profile minimal --component clippy,rustfmt --target wasm32-wasip2
-      - run: rustup default 1.95
+      # rust-toolchain.toml sets the version that RustPress uses
+      - run: rustup toolchain install
       - run: cargo fmt --check
       - run: cargo test --locked --lib
       - run: cargo clippy --locked --target wasm32-wasip2 -- -D warnings
       # The version on crates.io does not support plugin settings yet
-      - run: cargo install --locked --git https://github.com/goagain/rustpress --rev a7fa76b9ef05d9300eb9587b39ce1420a507d9c4 cargo-rustpress
+      - run: cargo install --locked --git https://github.com/goagain/rustpress --rev 845b2833db2ac88649b2bac0bbd5d1075a8e3149 cargo-rustpress
       - run: cargo rustpress plugin pack --release
       - run: unzip -p s3.rpk manifest.toml | grep -F '[[settings]]'
       - uses: actions/upload-artifact@v4

@@ -27,3 +27,13 @@ interface store-media {
 
     handle: func(upload: borrow<media-upload>) -> result<_, string>;
 }
+
+/// Called to delete a file that the plugin stored. Set where the server sends the
+/// request, or return an error for the administrator. The address must be on a
+/// server from the plugin's settings of the type "url", or its subdomains. Only
+/// called when an administrator deletes a file. Requires "media:store". Since 1.2.
+interface delete-media {
+    use media.{media-deletion};
+
+    handle: func(deletion: borrow<media-deletion>) -> result<_, string>;
+}

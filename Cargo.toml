@@ -1,6 +1,6 @@
 [package]
 name = "s3"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 description = "Stores images and other uploads in S3 or a compatible service, and serves them from your CDN."
 repository = "https://github.com/rustpress/s3-storage"
@@ -13,7 +13,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 hmac = "0.12"
 sha2 = "0.10"
-wit-bindgen = "0.50.0"
+wit-bindgen = "0.64"
 
 [profile.release]
 opt-level = "s"
@@ -24,7 +24,7 @@ strip = true
 title = "S3 Storage"
 author = "RustPress"
 package-id = "rustpress.s3"
-hooks = ["store_media"]
+hooks = ["store_media", "delete_media"]
 
 [package.metadata.rustpress.permissions]
 required = ["media:store"]
